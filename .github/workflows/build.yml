@@ -22,16 +22,16 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
+      - name: Set up Gradle 8.1.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.1.1'
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew || true
 
       - name: Build with Gradle
-        run: |
-          if [ -f "./gradlew" ]; then
-            ./gradlew build --no-daemon --stacktrace
-          else
-            gradle build --no-daemon --stacktrace
-          fi
+        run: ./gradlew build --no-daemon --stacktrace
 
       - name: Upload built JAR
         if: success()
